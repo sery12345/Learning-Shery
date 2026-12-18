@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jadwal belajar sebelum 4 Januari</title>
+<meta name="claude:search" content="Tracker jadwal belajar harian dari 18 Desember sampai 3 Januari untuk persiapan onboarding kerja. Setiap hari punya status Belum, Sedang, Selesai dan persentase progres otomatis. Topiknya PostgreSQL, SQL function, SQL Server, SaaS multi-tenant dan Talend. Mirip checklist atau habit tracker.">
+<style>
+:root{
+  --bg:#eef2f6;--surface:#fff;--ink:#14213d;--muted:#5a6781;--line:#d6dde8;
+  --accent:#0f766e;--accent-ink:#fff;--doing:#b45309;--doing-bg:#fdf0dc;--done-bg:#d9f2ee;--today:#14213d;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e1522;--surface:#172033;--ink:#e8edf6;--muted:#9aa7bf;--line:#2a3550;--accent:#2dd4bf;--accent-ink:#06201d;--doing:#fbbf24;--doing-bg:#3a2d12;--done-bg:#12332f;--today:#e8edf6}
+}
+:root[data-theme="dark"]{--bg:#0e1522;--surface:#172033;--ink:#e8edf6;--muted:#9aa7bf;--line:#2a3550;--accent:#2dd4bf;--accent-ink:#06201d;--doing:#fbbf24;--doing-bg:#3a2d12;--done-bg:#12332f;--today:#e8edf6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.45}
+main{max-width:720px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:1.5rem;margin:8px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pct{font-size:3.4rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.big span{color:var(--muted)}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 6px}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.note{font-size:.82rem;color:var(--muted);margin:0}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 24px}
+.g{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.g b{font-size:.88rem}.g em{font-style:normal;float:right;font-weight:700;font-size:.88rem}
+.g .bar{height:6px;margin:8px 0 0}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;border-left:5px solid var(--line)}
+.day.s1{border-left-color:var(--doing)}.day.s2{border-left-color:var(--accent);background:linear-gradient(0deg,var(--done-bg),var(--done-bg)),var(--surface)}
+.day.today{outline:2px solid var(--today);outline-offset:1px}
+.day.off{opacity:.75;border-style:dashed}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.date{font-weight:700}.tag{font-size:.8rem;color:var(--muted)}
+.task{margin:6px 0 10px;font-size:.93rem}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;min-height:40px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;font:inherit;font-size:.88rem;cursor:pointer}
+.seg button:focus-visible,.reset:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.seg button[aria-pressed="true"][data-v="0"]{background:var(--line);font-weight:700}
+.seg button[aria-pressed="true"][data-v="1"]{background:var(--doing-bg);border-color:var(--doing);color:var(--doing);font-weight:700}
+.seg button[aria-pressed="true"][data-v="2"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+.offmsg{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.reset{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+.reset.arm{background:#b42318;border-color:#b42318;color:#fff}
+@media (max-width:420px){.groups{grid-template-columns:1fr}.pct{font-size:2.8rem}}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Jadwal belajar sebelum 4 Januari</h1>
+  <p class="sub" id="left"></p>
+
+  <section class="hero" aria-label="Progres keseluruhan">
+    <div class="big"><div class="pct" id="pct">0%</div><span id="cnt"></span></div>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pbar"><i id="fill" style="width:0"></i></div>
+    <p class="note">Selesai dihitung 100%, Sedang dihitung 50%. Hari libur tidak dihitung.</p>
+  </section>
+
+  <section class="groups" id="groups" aria-label="Progres per topik"></section>
+
+  <section id="list"></section>
+
+  <div class="foot">
+    <p class="note">Progres tersimpan di browser ini.</p>
+    <button class="reset" id="reset" type="button">Reset semua status</button>
+  </div>
+</main>
+
+<script>
+var D=[
+{i:"2026-12-18",d:"Jum 18 Des",g:"PostgreSQL",t:"Setup: install Postgres (atau Docker) + DBeaver/pgAdmin. Jalankan SELECT 1."},
+{i:"2026-12-19",d:"Sab 19 Des",g:"PostgreSQL",t:"Bikin tabel tenants, users, invoices. INSERT data dummy, SELECT + WHERE."},
+{i:"2026-12-20",d:"Min 20 Des",g:"PostgreSQL",t:"JOIN (INNER, LEFT), GROUP BY, HAVING. Latihan: total invoice per tenant."},
+{i:"2026-12-21",d:"Sen 21 Des",g:"PostgreSQL",t:"Subquery, CTE (WITH), ORDER BY, LIMIT. Latihan 5 query campuran."},
+{i:"2026-12-22",d:"Sel 22 Des",g:"Review",t:"Buffer: ulangi yang masih bingung. Boleh libur kalau sudah lancar."},
+{i:"2026-12-23",d:"Rab 23 Des",g:"Function",t:"CREATE FUNCTION sederhana: parameter, RETURNS nilai tunggal (misal hitung pajak)."},
+{i:"2026-12-24",d:"Kam 24 Des",g:"Function",t:"Function RETURNS TABLE, plus IF/ELSE di plpgsql."},
+{i:"2026-12-25",d:"Jum 25 Des",g:"Libur",t:"Libur. Istirahat, atau baca ulang catatan 10 menit.",off:1},
+{i:"2026-12-26",d:"Sab 26 Des",g:"Function",t:"Bikin 3 function dari tabel invoices (total per tenant, validasi, filter tanggal). Pelajari beda function vs view."},
+{i:"2026-12-27",d:"Min 27 Des",g:"Review",t:"Buffer: review semua function, rapikan catatan."},
+{i:"2026-12-28",d:"Sen 28 Des",g:"SQL Server",t:"Install SQL Server (Docker/Developer Edition) + SSMS atau Azure Data Studio. Jalankan query dasar."},
+{i:"2026-12-29",d:"Sel 29 Des",g:"SQL Server",t:"Salin tabel yang sama. Beda sintaks: TOP vs LIMIT, ISNULL, GETDATE(), + vs || untuk concat."},
+{i:"2026-12-30",d:"Rab 30 Des",g:"SQL Server",t:"Bikin function dan stored procedure di T-SQL (CREATE FUNCTION, DECLARE, BEGIN...END)."},
+{i:"2026-12-31",d:"Kam 31 Des",g:"Review",t:"Santai: bikin cheat sheet “Postgres vs SQL Server” 1 halaman."},
+{i:"2027-01-01",d:"Jum 1 Jan",g:"Libur",t:"Libur. Istirahat.",off:1},
+{i:"2027-01-02",d:"Sab 2 Jan",g:"SaaS & Talend",t:"Baca konsep multi-tenant (shared schema, schema per tenant, DB per tenant). Tonton 1 video intro Talend."},
+{i:"2027-01-03",d:"Min 3 Jan",g:"Review",t:"Review cheat sheet, tulis daftar pertanyaan buat tim, tidur cukup."}
+];
+var GROUPS=["PostgreSQL","Function","SQL Server","SaaS & Talend","Review"];
+var KEY="jadwal-belajar-4jan",S={},W=[0,.5,1],LBL=["Belum","Sedang","Selesai"];
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function val(x){return S[x.i]||0}
+function pctOf(a){var n=a.length;if(!n)return 0;var s=0;a.forEach(function(x){s+=W[val(x)]});return Math.round(s/n*100)}
+function pad(n){return n<10?"0"+n:""+n}
+var now=new Date(),today=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+
+function render(){
+  var on=D.filter(function(x){return !x.off});
+  var p=pctOf(on),done=on.filter(function(x){return val(x)==2}).length;
+  document.getElementById("pct").textContent=p+"%";
+  document.getElementById("fill").style.width=p+"%";
+  document.getElementById("pbar").setAttribute("aria-valuenow",p);
+  document.getElementById("cnt").textContent=done+" dari "+on.length+" sesi selesai";
+  var diff=Math.ceil((new Date("2027-01-04T00:00:00")-new Date(today+"T00:00:00"))/864e5);
+  document.getElementById("left").textContent=diff>0?diff+" hari lagi sebelum hari pertama kerja.":"Hari pertama kerja sudah tiba. Semangat!";
+
+  var gh="";
+  GROUPS.forEach(function(g){
+    var a=on.filter(function(x){return x.g==g}),q=pctOf(a);
+    gh+='<div class="g"><b>'+g+'</b><em>'+q+'%</em><div class="bar"><i style="width:'+q+'%"></i></div></div>';
+  });
+  document.getElementById("groups").innerHTML=gh;
+
+  var h="";
+  D.forEach(function(x,k){
+    var v=val(x);
+    h+='<article class="day s'+(x.off?0:v)+(x.i==today?" today":"")+(x.off?" off":"")+'">'
+      +'<div class="top"><span class="date">'+x.d+(x.i==today?" (hari ini)":"")+'</span><span class="tag">'+x.g+'</span></div>'
+      +'<p class="task">'+x.t+'</p>';
+    if(x.off){h+='<p class="offmsg">Tidak dihitung dalam persentase.</p>'}
+    else{
+      h+='<div class="seg" role="group" aria-label="Status '+x.d+'">';
+      for(var j=0;j<3;j++)h+='<button type="button" data-k="'+k+'" data-v="'+j+'" aria-pressed="'+(v==j)+'">'+LBL[j]+'</button>';
+      h+='</div>';
+    }
+    h+='</article>';
+  });
+  document.getElementById("list").innerHTML=h;
+}
+document.getElementById("list").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-k]");if(!b)return;
+  var x=D[+b.dataset.k],v=+b.dataset.v;
+  if(v)S[x.i]=v;else delete S[x.i];
+  save();render();
+  var nb=document.querySelector('button[data-k="'+b.dataset.k+'"][data-v="'+v+'"]');if(nb)nb.focus();
+});
+var rb=document.getElementById("reset"),armed=false,tm;
+rb.addEventListener("click",function(){
+  if(!armed){armed=true;rb.textContent="Tekan lagi untuk reset";rb.classList.add("arm");tm=setTimeout(off,4000);return}
+  S={};save();off();render();
+});
+function off(){armed=false;clearTimeout(tm);rb.textContent="Reset semua status";rb.classList.remove("arm")}
+render();
+</script>
+</body>
+</html>
